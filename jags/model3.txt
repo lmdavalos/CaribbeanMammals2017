@@ -1,0 +1,54 @@
+# Jags model file for measuresments within islands analysis based on multi-level radon model in Gelman & Hill p. 350, save to working directory for access
+model {
+	for (i in 1:N) {
+	y[i] ~ dnorm (y.hat[i], tau.y)
+	
+	y.hat[i] <- a[island[i]] + b0[m[i]] + b1[d[i]]	#m is constant for direct/indirect date, d is constant for archeo vs paleo
+
+	e.y[i]<- y[i] - y.hat[i]							#data-level errors
+					}
+		
+	b0[1] ~dnorm (0, 0.0001)
+	b0[2] ~dnorm (0, 0.0001)
+	b0[3] ~dnorm (0, 0.0001)
+	b1[1] ~dnorm (0, 0.0001)
+	b1[2] ~dnorm (0, 0.0001)
+	b1[3] ~dnorm (0, 0.0001)
+	tau.y <-pow(sigma.y, -2)			
+	sigma.y ~dunif (0, 50000)						
+	
+	for (j in 1:J) {										#J = no. islands
+		a[j] ~ dnorm (a.hat[j], tau.a[j])
+
+		a.hat[j] <- mu.a
+		
+			e.a[j] <- a[j] - a.hat[j]						#group-level errors
+					}
+
+		mu.a ~ dnorm (0, 0.0001)
+
+	for (i in 1:21){
+		tau.a[i] <- pow(sigma.a[i],-2)	
+		}
+		sigma.a[1] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[2] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[3] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[4] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[5] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[6] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[7] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[8] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[9] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[10] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[11] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[12] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[13] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[14] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[15] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[16] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[17] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[18] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[19] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[20] ~ dunif (0, 50000)						#different sigma for each island
+		sigma.a[21] ~ dunif (0, 50000)						#different sigma for each island
+	}
